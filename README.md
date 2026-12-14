@@ -1,69 +1,96 @@
-# FitMentor AI
+# FitMentor AI – Your Trainer, Your Nutritionist, Your Gym Buddy
 
-FitMentor AI is a student-built full-stack fitness and nutrition project built with React, Express, MongoDB, and EJS. It gives users a dashboard, AI-style workout generator, nutrition planner, mess assistant, progress tracking, and admin tools.
+🌐 LIVE DEMO: https://fitmentor-ai-xbmr.onrender.com/
 
-## Folder structure
+## About the Project
 
-- `client/` — React frontend built with Vite and React Router.
-- `server/` — Express server, REST API, and EJS views.
-- `server/models/` — MongoDB/Mongoose data models.
-- `server/routes/` — Auth, workout, nutrition, progress, admin endpoints.
-- `server/utils/` — Rule-based workout generation and the shared food catalog.
-- `server/views/` — EJS pages for simple server-rendered views.
-- `client/src/pages/WeeklySchedulePage.jsx` — Saved weekly plan, in-app reminder schedule, and self-reported check-ins.
+FitMentor AI is a web-based fitness management platform designed to help users manage their fitness journey through workout planning, fitness tracking, and nutrition guidance.
 
-## Getting started
+It aims to bring fitness-related services together in one platform with a user-friendly interface.
 
-1. Start MongoDB locally, or configure a MongoDB URI in `server/.env`.
-2. Install dependencies:
-   - `npm install`
-   - `npm install --prefix server`
-   - `npm install --prefix client`
-3. Start the app:
-   - `npm run dev`
-4. Open the frontend in the browser at `http://localhost:5173`.
+## Objectives
 
-## Environment
+- Provide an easy-to-use fitness management platform.
+- Simplify user registration and login.
+- Organize workout schedules.
+- Support fitness and nutrition guidance.
+- Maintain user information using MongoDB.
+- Build a scalable platform for future AI-powered features.
 
-Create a `server/.env` file using the example in `server/.env.example`.
-For deployment, set `SESSION_SECRET` to a securely generated random value of at least 32 characters. In development, the server generates a temporary random secret when this value is omitted; existing sessions will expire when the server restarts.
+## Features
 
-## Deploy for a team review
+### 1. User Authentication
+- User registration.
+- User login.
+- Account-based access.
 
-The repository includes a Render Blueprint in `render.yaml`. To publish the app:
+### 2. Fitness Management
+- Fitness management interface.
+- Workout schedule organization.
+- Weekly workout schedule page.
 
-1. Push the project to a GitHub repository you control.
-2. Create a MongoDB Atlas cluster and database user. In Atlas Network Access, allow connections from Render (for a student demo, Atlas may require `0.0.0.0/0`; use a strong database password and never put the URI in source code).
-3. In Render, choose **New + → Blueprint**, connect the repository, and apply `render.yaml`.
-4. When prompted for `MONGODB_URI`, enter the Atlas connection string, including the database name `fitmentor-ai`.
-5. Wait for the Render deploy to finish, then open its `onrender.com` URL and register a user. Share that HTTPS URL with your team leader.
+### 3. Nutrition Guidance
+- Nutrition-related fitness support.
+- Scope for personalized diet planning.
 
-Render builds the React app and serves it from the Express server, so the frontend and API use the same HTTPS origin. Render generates a session secret automatically. Do not publish `server/.env`, database credentials, or account passwords.
+### 4. User Interface
+- React-based frontend.
+- Component-based design.
+- Navigation using React Router.
 
-The Blueprint uses Render's free web-service plan for a no-cost demo. Free services spin down after inactivity, so the first request after a quiet period can take about a minute; their local filesystem is temporary. Keep user and session data in MongoDB Atlas, not on the Render filesystem. Render's free plan has usage limits and is intended for demos rather than production workloads.
+### 5. Database Management
+- MongoDB integration.
+- Persistent data storage.
+- Backend API communication.
 
-### Create the initial admin account
+## Technologies Used
 
-Admin accounts are never created automatically, and registration always creates a regular user. With MongoDB running, create the first administrator using the interactive command:
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| JavaScript | Application logic |
+| HTML5 | Web page structure |
+| CSS3 | Styling |
+| Node.js | Backend runtime |
+| Express.js | Backend framework |
+| MongoDB | Database |
+| EJS | Server-side rendering |
+| React Router | Navigation |
+| Git & GitHub | Version control |
+| Render | Deployment |
 
-```powershell
-npm run create-admin --prefix server
-```
+## System Architecture
 
-The command prompts for a name, email, and a password (the password is hidden while typing and must be at least 12 characters). It stores only a bcrypt hash, refuses to overwrite an existing account or initialize a second time, and can be run only against a database that does not already contain an admin. Run this command from the project root. For a deployed database, configure `MONGODB_URI` in `server/.env` to point to that database and run the command from a trusted machine before making the deployment available; do not add admin credentials to source control or public environment files.
+The application follows a client-server architecture.
 
-Sign in to the normal Login page with the admin email and password to open the Admin Dashboard. Admin API requests independently verify the account's current role in MongoDB. Once the initial admin exists, use **Admin → Users** to grant or remove admin roles; the last administrator cannot be demoted.
+1. Frontend – React.js handles the user interface.
+2. Backend – Node.js and Express.js handle API requests.
+3. Database – MongoDB stores application data.
+4. EJS – Supports server-side rendering.
+5. Deployment – Render hosts the application.
 
-## Persistence and camera
+### Workflow
 
-Users, generated workouts, saved meals, weight entries, and login sessions are stored in MongoDB. If MongoDB is unavailable, local API requests return an explicit error instead of pretending that data was saved; a production deployment will not start without its configured database.
+User → React Frontend → Express.js REST API → MongoDB → Response to Frontend
 
-The app also includes a saved weekly workout calendar and in-app reminders (visible only while the app is open), profile-based workout/nutrition preferences, suggested workout substitutions, meal favorites, weight trend chart, completed-target history, and per-member usage counts for administrators. Allergen catalog tags are approximate item-name matches, not a guarantee about recipes or cross-contamination; users must check product labels and preparation methods.
+## Project Structure
 
-The Form Check page uses MediaPipe Pose Landmarker to estimate a squat's visible knee angle and count a rep after a descent and return to standing. Allow camera access, use `localhost` or HTTPS, and keep the full body in frame. The pose model and WebAssembly files are downloaded from their public CDN on first use. This is a basic rep-counting aid, not a medical or full-form assessment.
-
-Food nutrition values and meal costs are approximate per the serving size shown. They are for demonstration and general guidance, not clinical nutrition advice.
-
-## Notes
-
-This project intentionally keeps the implementation straightforward and beginner-friendly so it is easy to explain in class presentations and lab viva.
+```text
+fitmentor-ai/
+│
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   └── package.json
+│
+├── server/
+│   ├── routes/
+│   ├── models/
+│   ├── views/
+│   ├── server.js
+│   └── package.json
+│
+└── README.md
