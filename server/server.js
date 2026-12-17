@@ -25,6 +25,14 @@ const isProduction = process.env.NODE_ENV === 'production';
 const sessionSecret = process.env.SESSION_SECRET || (isProduction ? '' : randomBytes(32).toString('hex'));
 let mongoConnected = false;
 
+app.use(cors({
+  origin: [
+    'http://localhost:5173',
+    'https://fitmentor-ai-1-vjyq.onrender.com'
+  ],
+  credentials: true,
+}));
+
 if (isProduction) {
   if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is required in production.');
   if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
@@ -35,13 +43,6 @@ if (isProduction) {
   if (!process.env.SESSION_SECRET) {
     console.warn('SESSION_SECRET is not set; using a temporary random secret for this server process.');
   }
-  app.use(cors({
-  origin: [
-    'http://localhost:5173',
-    'https://fitmentor-ai-1-vjyq.onrender.com'
-  ],
-  credentials: true,
-}));
 }
 
 app.use(express.json());
