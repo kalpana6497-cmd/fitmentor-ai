@@ -36,9 +36,12 @@ if (isProduction) {
     console.warn('SESSION_SECRET is not set; using a temporary random secret for this server process.');
   }
   app.use(cors({
-    origin: 'http://localhost:5173',
-    credentials: true,
-  }));
+  origin: [
+    'http://localhost:5173',
+    'https://fitmentor-ai-1-vjyq.onrender.com'
+  ],
+  credentials: true,
+}));
 }
 
 app.use(express.json());
